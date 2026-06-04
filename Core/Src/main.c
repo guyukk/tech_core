@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "adc.h"
 #include "dma.h"
 #include "tim.h"
 #include "usart.h"
@@ -25,6 +26,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "adc_app.h"
 #include "lighting_effect.h"
 #include "uart_debug.h"
 /* USER CODE END Includes */
@@ -93,7 +95,9 @@ int main(void)
   MX_DMA_Init();
   MX_TIM3_Init();
   MX_USART1_UART_Init();
+  MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
+  ADC_APP_Start();
   Lighting_Effect_Init();
   UART_Debug_Init();
   /* USER CODE END 2 */
@@ -102,9 +106,9 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	Lighting_Effect_State_Update();        //¸üÐÂµÆÐ§×´Ì¬
-	Lighting_Effect_Update();              //¸üÐÂµÆÐ§  
-	HAL_Delay(1000);                       //²âÊÔÑÓÊ±
+	Lighting_Effect_State_Update();        //ï¿½ï¿½ï¿½Âµï¿½Ð§×´Ì¬
+	Lighting_Effect_Update();              //ï¿½ï¿½ï¿½Âµï¿½Ð§  
+	HAL_Delay(1000);                       //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±
  
     /* USER CODE END WHILE */
 
@@ -121,6 +125,7 @@ void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
@@ -147,6 +152,12 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
 
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_ADC;
+  PeriphClkInit.AdcClockSelection = RCC_ADCPCLK2_DIV6;
+  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
   {
     Error_Handler();
   }

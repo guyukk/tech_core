@@ -7,7 +7,7 @@
 #include "user_uart.h"
 #include "string.h"
 
-uint8_t debugBuffer[4+1]; //调试数据缓冲区  [0:4]存储接收数据 [4]数据有效标志
+uint8_t debugBuffer[4+1]; //调试数据缓冲区  [0:3]存储接收数据 [4]数据有效标志
 
 void UART_Debug_Init(void)
 {

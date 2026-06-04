@@ -57,6 +57,38 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define HALL_Pin GPIO_PIN_0
+#define HALL_GPIO_Port GPIOA
+#define SLIDE_POT_Pin GPIO_PIN_1
+#define SLIDE_POT_GPIO_Port GPIOA
+#define SPIN_POT_Pin GPIO_PIN_2
+#define SPIN_POT_GPIO_Port GPIOA
+#define PWM_for_WS2812_Pin GPIO_PIN_6
+#define PWM_for_WS2812_GPIO_Port GPIOA
+#define SW1_Pin GPIO_PIN_12
+#define SW1_GPIO_Port GPIOB
+#define SW1_EXTI_IRQn EXTI15_10_IRQn
+#define SW2_Pin GPIO_PIN_13
+#define SW2_GPIO_Port GPIOB
+#define SW2_EXTI_IRQn EXTI15_10_IRQn
+#define SW3_Pin GPIO_PIN_14
+#define SW3_GPIO_Port GPIOB
+#define SW3_EXTI_IRQn EXTI15_10_IRQn
+#define SW4_Pin GPIO_PIN_15
+#define SW4_GPIO_Port GPIOB
+#define SW4_EXTI_IRQn EXTI15_10_IRQn
+#define TX_Debug_Pin GPIO_PIN_9
+#define TX_Debug_GPIO_Port GPIOA
+#define RX_Debug_Pin GPIO_PIN_10
+#define RX_Debug_GPIO_Port GPIOA
+#define LED1_Pin GPIO_PIN_3
+#define LED1_GPIO_Port GPIOB
+#define LED2_Pin GPIO_PIN_4
+#define LED2_GPIO_Port GPIOB
+#define LED3_Pin GPIO_PIN_5
+#define LED3_GPIO_Port GPIOB
+#define LED4_Pin GPIO_PIN_6
+#define LED4_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

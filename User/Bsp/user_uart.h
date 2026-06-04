@@ -11,10 +11,10 @@ extern UART_HandleTypeDef huart1;
 
 //UART缓冲区结构体
 typedef struct {
-    UART_HandleTypeDef *huart; // UART句柄
+    UART_HandleTypeDef *huart;         // UART句柄
     uint8_t txBuf[UART_BUFFER_SIZE];   // 发送数据缓冲区
     uint8_t rxBuf[UART_BUFFER_SIZE];   // 接收数据缓冲区
-    volatile uint8_t rxFlag; // 接收标志
+    volatile uint8_t rxFlag;           // 接收标志
 } UART_HandleTypeDef_t;
 
 //全局串口句柄
