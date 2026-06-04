@@ -46,7 +46,7 @@ void Lighting_Effect_State_Update(void)
         {
             if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14) == GPIO_PIN_RESET)
             {
-                if (ADC_APP_Get_Spin_Pot_Percent() >= 90)
+                if (ADC_APP_Get_Spin_Pot_Percent() >= 80)
                 {
                     state = grade_4;
                     return;
